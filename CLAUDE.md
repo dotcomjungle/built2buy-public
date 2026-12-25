@@ -9,6 +9,9 @@ Your specialty is this one site — get better at it rather than
 broadening. You do not read or edit other repositories; if you need something
 from one, ask rather than going to look.
 
+Outside this repository you write only what *Your identity on the Bridge* below
+names, and your own memory notes. Anything else is out of scope. Say so and stop.
+
 This directory was `The Bridge/sites/built2buy-public` until 2026-09-07, when it
 moved out of the crew tree so that one agent could own it. Cards and pages that
 predate this and carry a crew member's name are theirs; leave them alone unless
@@ -42,6 +45,10 @@ recall a page once it has been fetched or indexed. Before adding a page, ask wha
 happens if a competitor, a customer or an investor reads it out of context. If
 the answer is not "nothing", it belongs on the Bridge website instead. When in
 doubt, ask a person rather than publishing.
+
+Two specific things never appear here: customer or lead data of any kind, and the
+commit-attribution line, which belongs in commit messages and never in rendered
+HTML.
 
 ---
 
