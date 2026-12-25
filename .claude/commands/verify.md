@@ -20,8 +20,7 @@ Run each in order. Collect every finding rather than stopping at the first.
 
 ## 1 — HTML validity
 
-`tidy` is installed and read-only, and `.claude/settings.json` grants it so it
-does not prompt. Run it against every page you touched:
+`tidy` is installed and read-only. Run it against every page you touched:
 
 ```sh
 tidy -q -e --gnu-emacs yes index.html
@@ -52,6 +51,10 @@ For each result:
   `.html` extension or a `/pages/` prefix in a link is wrong** and will read as
   broken.
 - **An external URL** — `curl -sS -o /dev/null -w '%{http_code} %{url_effective}\n' -L <url>`.
+
+`deliverables/` does not exist until the first deliverable is added. Until
+then grep reports that `deliverables/*/index.html` matched nothing; that line is
+not a finding.
 
 Check the reverse direction too: every folder under `deliverables/` should be
 linked from `index.html`. A deliverable nobody can reach is published and
