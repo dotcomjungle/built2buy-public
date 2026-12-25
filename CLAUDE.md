@@ -52,7 +52,6 @@ index.html                          # Landing page listing all deliverables
 deliverables/<slug>/index.html      # One folder per deliverable, served at /deliverables/<slug>
 dials-to-deals-calculator.html      # Standalone calculator page
 sales-rep-commission-calculator.html
-generate-commission.mjs             # Generator for the commission calculator page
 vercel.json                         # Static config: cleanUrls on, trailingSlash off
 ```
 

@@ -57,14 +57,9 @@ Check the reverse direction too: every folder under `deliverables/` should be
 linked from `index.html`. A deliverable nobody can reach is published and
 invisible at the same time, which is the worst of both.
 
-**Two known exceptions, as of 2026-09-07**, so this check is not red for a reason
-nobody wrote down. `deliverables/built2buy-admin-redesign-wave-1-2026-04-25/` and
-`deliverables/built2buy-admin-redesign-wave-2-2026-04-25/` are both on disk, both
-reachable at their URLs by anyone who knows them, and neither is linked from
-`index.html`. They predate this command. Whether they should be linked or removed
-is a person's call — see the board card *Every page on the public site is either
-linked from the index or gone*. Until that is decided these two are the expected
-output; anything else this check reports is a real finding.
+There are no known exceptions. The two unlinked April admin redesign drafts
+that used to be listed here were taken off the site on 2026-12-25, on Steve's
+word, so anything this check reports is a real finding.
 
 ## 3 — Nothing internal leaked onto a public page
 
