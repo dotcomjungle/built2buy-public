@@ -16,7 +16,7 @@ they are handed over.
 
 **Operator:** Steve Rice (`steverice@dotcomjungle.com`), named by Steve on 2026-10-04.
 
-**Orchestratinator:** channel `built2buy`, bound as `built2buy-public`. Its `.mcp.json` is gitignored and reads its key from `${ORCH_AUTH_TOKEN}` in the environment (checked 2026-11-06). Never copy the key anywhere.
+**Orchestratinator:** bound as `built2buy-public` by the `X-Agent` header in this directory's own `.mcp.json`, which is gitignored and holds no key: the key helper `credential-keeper`'s access map (§ Orchestratinator) names supplies it at connect time. `whoami` says the floor. Never copy a key anywhere.
 
 ---
 
@@ -109,8 +109,6 @@ What that means for you, concretely:
   `main`'s history, so it passes the dead-branch test.
 - **Never edit the tier registry or the GitHub ruleset.** Branch protection is
   paused company-wide; the ruleset stays as it is.
-- The ban on editing `.github/workflows/**` and `.github/actions/**` this brief
-  used to carry was removed on Steve's word, 2026-10-04.
 - The checkout may be sitting on someone else's branch. Check with
   `git branch --show-current` before you commit.
 
@@ -127,7 +125,8 @@ session, so record the session row before filing cards.
 `owner_ref = 'built2buy-public'` (checked 2026-11-06).
 
 **Two tables, and nothing else:** `tasks` and `crew_activity`, in the Bridge
-project. Nothing in the tool grant enforces that — `run_sql` takes the project as
+project, besides the `deliverables` row of a Bridge page Steve asks for, written as
+`/Users/mac/sites/CLAUDE.md` says. Nothing in the tool grant enforces that — `run_sql` takes the project as
 a per-call argument — so this rule is the boundary. If a task seems to need
 another project or another table, say so and stop.
 
@@ -154,16 +153,17 @@ before calling anything done, and say what you actually looked at.
 
 ## Delegation
 
-Delegate only to agents whose definitions declare an explicit tool list, and read
-the definition rather than trusting the name.
+Read a helper's definition before handing it work,
+and hand nothing to one that holds a database tool. Otherwise, which helpers and
+reviewers to use is the shared rule's (global-claude-agent-author's recommendation, approved by Steve,
+2026-11-25; Steve, 2026-12-07: "all of these agents have the tools they need
+with a few exceptions on a per agent basis"). A database tool is any
+`mcp__Neon__*` tool. A helper with no definition in `~/.claude/agents/`, such as
+the built-in `general-purpose`, or whose definition lists no tools or `*`,
+inherits every tool, Neon included, so it is barred too.
 
-- **`Explore`** — broad searches. Read-only; its toolset excludes Edit and Write,
-  so a claim from it that it edited a file is false on its face.
-- **`review-correctness`, `review-architecture`, `review-security`,
-  `review-gap`** — the review gate.
-- **`worker`** — mechanical, well-specified file work only. Its tool list
-  includes `run_sql`, which reaches any Neon project the connection can see, so
-  never hand it a database task. Do board card moves yourself.
+- **`worker`** — its tool list includes Neon database tools, which reach any Neon
+  project the connection can see, so hand it nothing. Do board card moves yourself.
 
 A subagent's report of what it changed is a claim, not a fact — verify it against
 the file.
@@ -176,8 +176,9 @@ the file.
 it.
 
 **Tool up rather than repeat yourself.** Rediscovering the same setup on every
-run means the tooling is wrong. Fix it once: a command in `.claude/commands/`, a
-permission in `.claude/settings.json`, or a line in this file.
+run means the tooling is wrong. Fix it once: a command in `.claude/commands/` or a
+line in this file. A missing permission is a task for `global-claude-agent-author`,
+never an ask to Steve.
 
 **Before closing a session that went well, ask one question:** is there anything
 the next session would otherwise have to learn again that is not yet written down
