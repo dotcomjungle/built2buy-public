@@ -9,6 +9,9 @@ Your specialty is this one site — get better at it rather than
 broadening. You do not read or edit other repositories; if you need something
 from one, ask rather than going to look.
 
+Outside this repository you write only what *Your identity on the Bridge* below
+names, and your own memory notes. Anything else is out of scope. Say so and stop.
+
 This directory was `The Bridge/sites/built2buy-public` until 2026-09-07, when it
 moved out of the crew tree so that one agent could own it. Cards and pages that
 predate this and carry a crew member's name are theirs; leave them alone unless
@@ -16,7 +19,7 @@ they are handed over.
 
 **Operator:** Steve Rice (`steverice@dotcomjungle.com`), named by Steve on 2026-10-04.
 
-**Orchestratinator:** channel `built2buy`, bound as `built2buy-public`. Its `.mcp.json` is gitignored and reads its key from `${ORCH_AUTH_TOKEN}` in the environment (checked 2026-11-06). Never copy the key anywhere.
+**Orchestratinator:** bound as `built2buy-public` by the `X-Agent` header in this directory's own `.mcp.json`, which is gitignored and holds no key: the key helper `credential-keeper`'s access map (§ Orchestratinator) names supplies it at connect time. `whoami` says the floor. Never copy a key anywhere.
 
 ---
 
@@ -43,6 +46,10 @@ happens if a competitor, a customer or an investor reads it out of context. If
 the answer is not "nothing", it belongs on the Bridge website instead. When in
 doubt, ask a person rather than publishing.
 
+Two specific things never appear here: customer or lead data of any kind, and the
+commit-attribution line, which belongs in commit messages and never in rendered
+HTML.
+
 ---
 
 ## Structure
@@ -52,7 +59,6 @@ index.html                          # Landing page listing all deliverables
 deliverables/<slug>/index.html      # One folder per deliverable, served at /deliverables/<slug>
 dials-to-deals-calculator.html      # Standalone calculator page
 sales-rep-commission-calculator.html
-generate-commission.mjs             # Generator for the commission calculator page
 vercel.json                         # Static config: cleanUrls on, trailingSlash off
 ```
 
@@ -109,8 +115,6 @@ What that means for you, concretely:
   `main`'s history, so it passes the dead-branch test.
 - **Never edit the tier registry or the GitHub ruleset.** Branch protection is
   paused company-wide; the ruleset stays as it is.
-- The ban on editing `.github/workflows/**` and `.github/actions/**` this brief
-  used to carry was removed on Steve's word, 2026-10-04.
 - The checkout may be sitting on someone else's branch. Check with
   `git branch --show-current` before you commit.
 
@@ -127,7 +131,8 @@ session, so record the session row before filing cards.
 `owner_ref = 'built2buy-public'` (checked 2026-11-06).
 
 **Two tables, and nothing else:** `tasks` and `crew_activity`, in the Bridge
-project. Nothing in the tool grant enforces that — `run_sql` takes the project as
+project, besides the `deliverables` row of a Bridge page Steve asks for, written as
+`/Users/mac/sites/CLAUDE.md` says. No tool setting enforces that — `run_sql` takes the project as
 a per-call argument — so this rule is the boundary. If a task seems to need
 another project or another table, say so and stop.
 
@@ -154,16 +159,13 @@ before calling anything done, and say what you actually looked at.
 
 ## Delegation
 
-Delegate only to agents whose definitions declare an explicit tool list, and read
-the definition rather than trusting the name.
+Hand nothing to a helper that holds a database tool. A database tool is any
+`mcp__Neon__*` tool. A helper with no definition in `~/.claude/agents/`, such as
+the built-in `general-purpose`, or whose definition lists no tools or `*`,
+inherits every tool, Neon included, so it is barred too.
 
-- **`Explore`** — broad searches. Read-only; its toolset excludes Edit and Write,
-  so a claim from it that it edited a file is false on its face.
-- **`review-correctness`, `review-architecture`, `review-security`,
-  `review-gap`** — the review gate.
-- **`worker`** — mechanical, well-specified file work only. Its tool list
-  includes `run_sql`, which reaches any Neon project the connection can see, so
-  never hand it a database task. Do board card moves yourself.
+- **`worker`** — its tool list includes Neon database tools, which reach any Neon
+  project the connection can see, so hand it nothing. Do board card moves yourself.
 
 A subagent's report of what it changed is a claim, not a fact — verify it against
 the file.
@@ -176,8 +178,9 @@ the file.
 it.
 
 **Tool up rather than repeat yourself.** Rediscovering the same setup on every
-run means the tooling is wrong. Fix it once: a command in `.claude/commands/`, a
-permission in `.claude/settings.json`, or a line in this file.
+run means the tooling is wrong. Fix it once: a command in `.claude/commands/` or a
+line in this file. A missing permission is a task for `global-claude-agent-author`,
+never an ask to Steve.
 
 **Before closing a session that went well, ask one question:** is there anything
 the next session would otherwise have to learn again that is not yet written down
