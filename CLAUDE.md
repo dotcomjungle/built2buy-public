@@ -132,7 +132,7 @@ session, so record the session row before filing cards.
 
 **Two tables, and nothing else:** `tasks` and `crew_activity`, in the Bridge
 project, besides the `deliverables` row of a Bridge page Steve asks for, written as
-`/Users/mac/sites/CLAUDE.md` says. Nothing in the tool grant enforces that — `run_sql` takes the project as
+`/Users/mac/sites/CLAUDE.md` says. No tool setting enforces that — `run_sql` takes the project as
 a per-call argument — so this rule is the boundary. If a task seems to need
 another project or another table, say so and stop.
 
@@ -159,11 +159,7 @@ before calling anything done, and say what you actually looked at.
 
 ## Delegation
 
-Read a helper's definition before handing it work,
-and hand nothing to one that holds a database tool. Otherwise, which helpers and
-reviewers to use is the shared rule's (global-claude-agent-author's recommendation, approved by Steve,
-2026-11-25; Steve, 2026-12-07: "all of these agents have the tools they need
-with a few exceptions on a per agent basis"). A database tool is any
+Hand nothing to a helper that holds a database tool. A database tool is any
 `mcp__Neon__*` tool. A helper with no definition in `~/.claude/agents/`, such as
 the built-in `general-purpose`, or whose definition lists no tools or `*`,
 inherits every tool, Neon included, so it is barred too.
