@@ -106,8 +106,9 @@ What that means for you, concretely:
   request. A direct push to `main` is refused by the ruleset.
 - **You merge your own pull request without asking**
   (`gh pr merge --merge`; squash is refused) once its board task is
-  `done` and any required checks pass. There is no CI here, so the review gate,
-  `/verify` and the `publish-review` skill are the checks.
+  `done` and any required checks pass. The GitHub check "Site checks" runs the
+  suite in `tests/` on every pull request; the review gate, `/verify` and the
+  `publish-review` skill cover what it cannot.
 - **Done means live.** After the merge, load the production URL
   (https://built2buy-public.vercel.app) at desktop and phone width and run
   `/preship-check` before telling anyone a page exists.
@@ -150,10 +151,11 @@ checkout.
 
 ## The gate before `done`
 
-There is no test suite here — it is hand-written static HTML. That makes the
-review gate and a real look at the rendered page the only checks there are, so
-neither is optional. Open the page in a browser at desktop and phone widths
-before calling anything done, and say what you actually looked at.
+The test command is `node --test 'tests/*.test.mjs'`; it needs only Node, and
+`tests/README.md` says what it checks and its measured coverage. It reads the
+HTML files and cannot see a rendered page, so the review gate and a real look
+at the page stay required. Open the page in a browser at desktop and phone
+widths before calling anything done, and say what you actually looked at.
 
 ---
 

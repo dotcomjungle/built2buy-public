@@ -50,8 +50,9 @@ architecture, security, gap analysis — and record each result in the card's
 `review_status`. Launching them is standing authorization, never a decision to
 hand back. All four green, then move the card to `done` as a separate step.
 
-With no test suite here, the review gate and your own look at the rendered page
-are the only checks that exist. Neither is optional.
+The suite (`node --test 'tests/*.test.mjs'`) reads the files, not the rendered
+page, so the review gate and your own look at the page are still required.
+Neither is optional.
 
 ### 5 — Publish
 

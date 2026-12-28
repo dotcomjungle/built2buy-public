@@ -1,20 +1,23 @@
 ---
-description: The checks that stand in for a test suite on a repository that has none — validity, links, leakage, and a real look at the rendered page.
+description: The checks before a change goes out — the site suite, HTML validity, links, leakage, and a real look at the rendered page.
 ---
 
 # /verify
 
-**There is nothing to run here, and that is the first thing to say in any report.**
+**Run the suite first:**
 
-This repository has no `package.json`, no test suite, no linter and no
-`.github/workflows/` — `.github/` holds one file, `copilot-instructions.md`, and
-nothing that executes. `main`'s ruleset is described in `CLAUDE.md`; nothing in it
-runs a check. Nothing automated will catch a mistake between your edit and a stranger
-reading the page.
+```sh
+node --test 'tests/*.test.mjs'
+```
 
-That is not an argument for skipping verification. It is the reason the checks
-below are done by hand, every time, and reported by name. A report that says
-"looks good" on a repository with no gate has told the reader nothing.
+It needs only Node, and the GitHub check "Site checks" runs the same command on
+every pull request. It checks page basics, links, deliverables reachable from the
+index, internal leaks and the two settings files; `tests/README.md` lists exactly
+what. It reads the files, not the rendered page, and it does not judge whether
+something belongs on a public page.
+
+So the checks below still run by hand, every time, and are reported by name. A report that says
+"looks good" has told the reader nothing.
 
 Run each in order. Collect every finding rather than stopping at the first.
 
@@ -66,15 +69,10 @@ word, so anything this check reports is a real finding.
 
 ## 3 — Nothing internal leaked onto a public page
 
-Everything here is world-readable the moment it is pushed. These four greps
-should each return nothing across every page you are about to publish:
-
-```sh
-grep -rn "Ideated And Architected" --include='*.html' .
-grep -rniE 'name="(crewmate|teammate)"' --include='*.html' .
-grep -rniE '\b(Dax|Kira|Bellana|Saavik|Seven|Uhura|Troi|Guinan|Sato|Janeway|Nahla) says\b' --include='*.html' .
-grep -rniE 'dry-hill-|gentle-bar-|neon\.tech|vercel\.app/api|postgres://|DATABASE_URL' --include='*.html' .
-```
+Everything here is world-readable the moment it is pushed. The suite's leak check
+(`LEAKS` in `tests/site-checks.mjs`, the one home of these patterns) catches the four
+kinds below on every page; a failure names the page and what it found. Change a
+pattern there, never in a copy here.
 
 - **The attribution line** belongs in git commit messages and nowhere else. It
   was removed from this site deliberately; if you find one, take it out.
@@ -87,12 +85,12 @@ grep -rniE 'dry-hill-|gentle-bar-|neon\.tech|vercel\.app/api|postgres://|DATABAS
   connection strings. None of them.
 
 The full pre-publication read is the `publish-review` skill. Run it as well as
-this command for anything new; these greps are the mechanical floor, not the
+this command for anything new; the leak check is the mechanical floor, not the
 judgement.
 
 ## 4 — The rendered page
 
-This is the check that replaces the test suite, so it is not optional and it is
+This is the check nothing automated can do, so it is not optional and it is
 not a screenshot of the desktop width.
 
 Serve the site locally:
@@ -124,12 +122,11 @@ a rendered page.
 
 ## Reporting rules
 
-- **Say that there is no automated gate.** Every report from this repository
-  states it, because a reader who assumes a CI run happened will trust the result
-  more than it deserves.
+- **Say what the suite covers and what it does not.** It reads files; it never
+  sees a rendered page or judges what belongs in public.
 - **Name what you ran and what you looked at.** Which files through `tidy`, which
   links you resolved, which greps returned nothing, which pages at which widths.
 - **A warning is a finding.** Name it, even when you are confident it is benign —
   say why it is benign rather than omitting it.
-- **Say what is not proven.** No test asserts anything about this site. Everything
-  above is you looking, and the report should read that way.
+- **Say what is not proven.** Beyond the suite, everything above is you looking,
+  and the report should read that way.
