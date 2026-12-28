@@ -46,6 +46,10 @@ Measured 2026-12-28 with Node 24:
 node --test --experimental-test-coverage --test-coverage-include='tests/site-checks.mjs' 'tests/*.test.mjs'
 ```
 
-`site-checks.mjs`: 100% of lines, 97.5% of branches, 100% of functions. Coverage is
-a floor, not proof: each check's own tests assert what it reports, not only that it
-ran.
+`site-checks.mjs`, both test files run together: 100% of lines, 100% of branches,
+100% of functions. Split by file: `checks.test.mjs` alone 100% of lines and 98.78% of
+branches; `site.test.mjs` alone 81.33% of lines and 52.54% of branches, since the real
+pages are clean and never reach the code that reports a finding.
+
+Coverage is a floor, not proof: each check's own tests assert what it reports, not
+only that it ran.

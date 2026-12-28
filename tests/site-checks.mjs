@@ -150,9 +150,9 @@ export function checkDeliverablesLinked(root) {
 
 // ---------------------------------------------------------------- leaks
 
-// Things that must never appear on a world-readable page. The same four kinds the
-// /verify command greps for: the commit attribution line, Bridge crew meta tags, a
-// crew-persona byline, and internal identifiers.
+// Things that must never appear on a world-readable page: the commit attribution
+// line, Bridge crew meta tags, a crew-persona byline, and internal identifiers.
+// This list is the one home of these patterns; /verify § 3 points here.
 export const LEAKS = [
   { what: "the commit attribution line", pattern: /Ideated And Architected/i },
   { what: "a crewmate or teammate meta tag", pattern: /name="(?:crewmate|teammate)"/i },

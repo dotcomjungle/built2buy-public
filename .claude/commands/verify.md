@@ -17,7 +17,7 @@ what. It reads the files, not the rendered page, and it does not judge whether
 something belongs on a public page.
 
 So the checks below still run by hand, every time, and are reported by name. A report that says
-"looks good" on a repository with no gate has told the reader nothing.
+"looks good" has told the reader nothing.
 
 Run each in order. Collect every finding rather than stopping at the first.
 
@@ -69,15 +69,10 @@ word, so anything this check reports is a real finding.
 
 ## 3 — Nothing internal leaked onto a public page
 
-Everything here is world-readable the moment it is pushed. These four greps
-should each return nothing across every page you are about to publish:
-
-```sh
-grep -rn "Ideated And Architected" --include='*.html' .
-grep -rniE 'name="(crewmate|teammate)"' --include='*.html' .
-grep -rniE '\b(Dax|Kira|Bellana|Saavik|Seven|Uhura|Troi|Guinan|Sato|Janeway|Nahla) says\b' --include='*.html' .
-grep -rniE 'dry-hill-|gentle-bar-|neon\.tech|vercel\.app/api|postgres://|DATABASE_URL' --include='*.html' .
-```
+Everything here is world-readable the moment it is pushed. The suite's leak check
+(`LEAKS` in `tests/site-checks.mjs`, the one home of these patterns) catches the four
+kinds below on every page; a failure names the page and what it found. Change a
+pattern there, never in a copy here.
 
 - **The attribution line** belongs in git commit messages and nowhere else. It
   was removed from this site deliberately; if you find one, take it out.
@@ -90,7 +85,7 @@ grep -rniE 'dry-hill-|gentle-bar-|neon\.tech|vercel\.app/api|postgres://|DATABAS
   connection strings. None of them.
 
 The full pre-publication read is the `publish-review` skill. Run it as well as
-this command for anything new; these greps are the mechanical floor, not the
+this command for anything new; the leak check is the mechanical floor, not the
 judgement.
 
 ## 4 — The rendered page

@@ -18,6 +18,7 @@ import {
   extractLinks,
   fileForPath,
   listPages,
+  MUST_IGNORE,
 } from "./site-checks.mjs";
 
 const page = (body, head = "") => `<!DOCTYPE html>
@@ -34,7 +35,8 @@ ${body}
 </html>
 `;
 
-const GOOD_IGNORE = ".claude\nCLAUDE.md\nAGENTS.md\n.github\ntests/\n.vercelignore\n";
+// tests/ written with a trailing slash, as a person might, to show both forms match.
+const GOOD_IGNORE = [...MUST_IGNORE.filter((entry) => entry !== "tests"), "tests/", ".vercelignore"].join("\n");
 const GOOD_CONFIG = JSON.stringify({ cleanUrls: true, trailingSlash: false });
 
 // Builds a small site: files maps a path to its text. Returns the folder.
@@ -178,6 +180,22 @@ test("checkDeliverablesLinked catches a deliverable the front page does not link
   assert.deepEqual(checkDeliverablesLinked(root), ["deliverables/hidden-2026-02-02: is not linked from index.html"]);
 });
 
+test("checkDeliverablesLinked ignores a stray file in the deliverables folder", (t) => {
+  const root = good(t);
+  writeFileSync(join(root, "deliverables", ".DS_Store"), "finder");
+  assert.deepEqual(checkDeliverablesLinked(root), []);
+});
+
+test("checkDeliverablesLinked reports every deliverable when there is no index.html", (t) => {
+  const root = good(t);
+  rmSync(join(root, "index.html"));
+  mkdirSync(join(root, "deliverables", "second-2026-03-03"));
+  assert.deepEqual(checkDeliverablesLinked(root), [
+    "deliverables/demo-2026-01-01: is not linked from index.html",
+    "deliverables/second-2026-03-03: is not linked from index.html",
+  ]);
+});
+
 test("checkDeliverablesLinked has nothing to say when there is no deliverables folder", (t) => {
   assert.deepEqual(checkDeliverablesLinked(site(t, { "index.html": page("") })), []);
 });
@@ -193,9 +211,9 @@ for (const [kind, text] of [
   ["a crewmate meta tag", '<meta name="crewmate" content="dax">'],
   ["a teammate meta tag", '<meta name="teammate" content="kira">'],
   ["a persona byline", "<p><strong>Janeway says:</strong> hello</p>"],
-  ["a Neon project id", "<!-- dry-hill-71776966 -->"],
+  ["a Neon project id", "<!-- dry-hill-00000000 -->"],
   ["a Neon host", "<script>fetch('https://ep-x.neon.tech')</script>"],
-  ["an internal API path", '<a href="https://built2buybridge.vercel.app/api/tasks">x</a>'],
+  ["an internal API path", '<a href="https://example.vercel.app/api/x">x</a>'],
   ["a connection string", "<pre>postgresql://user@host/db</pre>"],
   ["a DATABASE_URL", "<pre>DATABASE_URL=</pre>"],
 ]) {
